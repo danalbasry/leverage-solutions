@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colors - Leverage Strategies palette (warm gold/amber accent) */
+  --black: #000000;
+  --white: #FFFFFF;
+  --cream: #FAF8F5;
+  --soft-sage: #E8EDE6;
+  --soft-stone: #EDEAE6;
+  --soft-warm: #F5F1EB;
+  --amber: #C9943E;
+  --amber-dark: #A67C32;
+  --gold: #D4AA4F;
+  --gray-light: #6B7280;
+  --gray-dark: #374151;
+
+  /* Typography */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-body: 'Source Serif 4', Georgia, ui-serif, serif;
+
+  /* Spacing */
+  --section-padding: clamp(4rem, 8vw, 8rem);
+  --container-padding: clamp(1.5rem, 4vw, 4rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-cream: var(--cream);
+  --color-soft-sage: var(--soft-sage);
+  --color-soft-stone: var(--soft-stone);
+  --color-soft-warm: var(--soft-warm);
+  --color-amber: var(--amber);
+  --color-amber-dark: var(--amber-dark);
+  --color-gold: var(--gold);
+  --color-gray-light: var(--gray-light);
+  --color-gray-dark: var(--gray-dark);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Fluid typography */
+.text-display-xxl {
+  font-size: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-display-xl {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.text-display-l {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.25;
+}
+
+.text-display-m {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.text-body-l {
+  font-size: clamp(1.125rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.text-body-m {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Container */
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+/* Button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--black);
+  color: var(--white);
+  border: 2px solid var(--black);
+}
+
+.btn-primary:hover {
+  background: var(--gray-dark);
+  border-color: var(--gray-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--black);
+  border: 2px solid var(--black);
+}
+
+.btn-secondary:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Card styles */
+.card {
+  border-radius: 12px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Two column layout */
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+@media (min-width: 768px) {
+  .two-column {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+/* Selection color */
+::selection {
+  background: var(--amber);
+  color: var(--white);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for links */
+a {
+  transition: color 0.2s ease;
 }
